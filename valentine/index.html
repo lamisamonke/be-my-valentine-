@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You 💗</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle, #ffe0f0, #ff9acb);
+    font-family: 'Comic Sans MS', 'Arial', cursive;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.card {
+    background: #fff0f6;
+    border-radius: 30px;
+    padding: 40px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(255, 105, 180, 0.4);
+    max-width: 430px;
+    position: relative;
+    animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+    color: #ff4d9d;
+    font-size: 30px;
+}
+
+p {
+    font-size: 18px;
+    color: #d63384;
+    line-height: 1.6;
+}
+
+img {
+    width: 220px;
+    border-radius: 25px;
+    margin: 20px 0;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+    100% { transform: translateY(0); }
+}
+
+button {
+    padding: 14px 32px;
+    margin-top: 20px;
+    font-size: 16px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    background: hotpink;
+    color: white;
+    box-shadow: 0 0 15px pink;
+    transition: transform 0.2s;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+#no {
+    background: #ffc2dc;
+    color: #a61e4d;
+    position: relative;
+}
+
+.heart {
+    position: absolute;
+    color: hotpink;
+    font-size: 20px;
+    animation: fall 6s linear infinite;
+    opacity: 0.8;
+}
+
+@keyframes fall {
+    0% { transform: translateY(-100px); opacity: 1; }
+    100% { transform: translateY(100vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+    <!-- FIRST SLIDE: Love letter -->
+    <img src="us.jpg" alt="Us picture">
+    <h1>💌 My Love 💌</h1>
+    <p>
+        You're the best thing that has ever happened to me.<br>
+        I don’t need any special day to love you, but I love making you feel special every single day.<br>
+        You’re my heart, and I will forever keep you safe and happy.<br><br>
+        I love you, baby 💗
+    </p>
+    <button id="nextBtn">Keep reading… 💕</button>
+</div>
+
+<script>
+// Floating hearts
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}
+setInterval(createHeart, 300);
+
+// Move NO button
+function moveNo() {
+    const btn = document.getElementById("no");
+    const x = Math.random() * 300 - 150;
+    const y = Math.random() * 300 - 150;
+    btn.style.transform = `translate(${x}px, ${y}px)`;
+}
+
+// YES button click
+function yesClicked() {
+    const card = document.getElementById("card");
+    card.innerHTML = `
+        <h1>🥹💞 MY HEART 💞🥹</h1>
+        <p>You just made me the happiest person alive.</p>
+        <p>Forever yours 💗🌸🎀</p>
+    `;
+}
+
+// NEXT button click → second slide
+document.getElementById("nextBtn").addEventListener("click", function() {
+    const card = document.getElementById("card");
+    card.innerHTML = `
+        <h1>💗 Hey Tanisha 💗</h1>
+        <p>This little monkey has an important question… 🐒🎀</p>
+        <img src="monkey.jpg" alt="Cute monkey">
+        <p>Will you be my Valentine? 🌸💖</p>
+        <button id="yesBtn">YES 💞</button>
+        <button id="no" onmouseover="moveNo()">no 😭</button>
+    `;
+    document.getElementById("yesBtn").addEventListener("click", yesClicked);
+});
+</script>
+
+</body>
+</html>
